@@ -16,7 +16,7 @@ RUN mvn clean verify
 # -------------------------------
 # Stage 2 : Runtime
 # -------------------------------
-FROM eclipse-temurin:8-jre
+FROM eclipse-temurin:8-jre-alpine
 
 WORKDIR /app
 
@@ -24,7 +24,7 @@ WORKDIR /app
 # et on le copie dans l'image finale en le renommant app.jar
 COPY --from=build /app/target/*.jar app.jar
 
-RUN useradd -ms /bin/bash appuser
+RUN adduser -D appuser
 USER appuser
 
 EXPOSE 8080
