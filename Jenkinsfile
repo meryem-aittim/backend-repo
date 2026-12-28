@@ -13,10 +13,8 @@ pipeline {
     stages {
         stage('Build & Security Scan') {
             steps {
-                dir('maven') {
-                    echo "Building Maven project"
-                    sh 'mvn clean verify'
-                }
+                echo "Building & testing Maven project via Docker build stage"
+                sh "docker build --target build -t ${IMAGE_NAME}:build-check ."
             }
         }
 

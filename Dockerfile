@@ -11,7 +11,7 @@ RUN mvn -B dependency:go-offline
 
 COPY maven/src ./src
 
-RUN mvn clean verify -DskipTests
+RUN mvn clean verify
 
 # -------------------------------
 # Stage 2 : Runtime
